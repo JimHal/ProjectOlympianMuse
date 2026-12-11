@@ -358,24 +358,6 @@
   .size-table tbody tr:hover{background:rgba(91,100,67,0.08);}
   .size-table tbody tr:hover td{color:var(--espresso);}
 
-  /* ---------- FIT FINDER ---------- */
-  .fit-finder{
-    background:var(--surface);
-    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
-  }
-  .fit-finder .kicker{margin-bottom:16px;}
-  .fit-finder h2{
-    font-family:'Archivo Expanded', sans-serif; font-weight:800; text-transform:uppercase;
-    font-size:clamp(28px,3.2vw,40px); line-height:1.05; letter-spacing:-0.01em;
-  }
-  .fit-finder p{color:var(--text-muted); margin-top:20px; max-width:420px;}
-  .fit-panel{
-    background:var(--cream-light); border:1px solid var(--line); border-radius:4px; padding:36px;
-  }
-  .fit-row{display:flex; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-family:'Archivo', sans-serif; font-size:14px; cursor:pointer;}
-  .fit-row:last-child{border-bottom:none;}
-  .fit-row span:last-child{color:var(--olive);}
-  @media(max-width:900px){ .fit-finder{grid-template-columns:1fr;} }
 
   /* ---------- WHERE TO FIND US (ad card) ---------- */
   .find-us .kicker{text-align:center; margin-bottom:28px;}
@@ -688,7 +670,6 @@
 
     section{padding-top:88px; padding-bottom:88px;}
     .grid-products{grid-template-columns:repeat(2,1fr);}
-    .fit-panel{padding:24px;}
     .footer-brand{grid-column:1 / -1;}
   }
 
@@ -724,8 +705,6 @@
     .size-table tbody th{white-space:normal;}
     .size-table caption{padding:12px 10px;}
 
-    .fit-finder{gap:36px;}
-    .fit-panel{padding:8px 18px;}
 
     .ad{padding:32px 20px; gap:24px;}
     .ad-logo img{width:150px; height:150px;}
@@ -780,7 +759,7 @@
   /* 3. Sections glide in as you scroll (or jump) to them */
   html.motion :is(
     .section-head, .product-card, .story-media, .story-copy, .pillar,
-    .table-wrap, .fit-finder > div, .fit-panel, .find-us .kicker, .ad, .footer-top
+    .table-wrap, .find-us .kicker, .ad, .footer-top
   ){
     opacity:0; transform:translateY(32px);
     transition:opacity .9s var(--ease-out), transform .9s var(--ease-out);
@@ -789,7 +768,7 @@
   /* stagger items that sit side by side */
   html.motion .product-card:nth-child(2), html.motion .pillar:nth-child(2){ transition-delay:.12s; }
   html.motion .product-card:nth-child(3), html.motion .pillar:nth-child(3){ transition-delay:.24s; }
-  html.motion .story-copy, html.motion .fit-panel{ transition-delay:.12s; }
+  html.motion .story-copy{ transition-delay:.12s; }
 
   /* 4. Menu: the current section is underlined as you scroll */
   nav a.is-active::after{ width:100%; }
@@ -839,9 +818,8 @@
   </a>
   <nav id="site-nav"><ul>
     <li><a href="#shop" data-i18n="navShop"></a></li>
-    <li><a href="#story" data-i18n="navStory"></a></li>
     <li><a href="#size-guide" data-i18n="navSize"></a></li>
-    <li><a href="#fit" data-i18n="navFit"></a></li>
+    <li><a href="#story" data-i18n="navStory"></a></li>
     <li><a href="#contact" data-i18n="navContact"></a></li>
   </ul></nav>
   <div class="header-actions">
@@ -903,33 +881,6 @@
   <div class="grid-products" id="product-grid" aria-live="polite"></div>
 </section>
 
-<section id="story" class="story">
-  <div class="story-media">
-    <img src="images/logo.jpg" data-i18n-attr="alt:logoAltLong">
-  </div>
-  <div class="story-copy">
-    <span class="kicker" data-i18n="navStory"></span>
-    <h2 data-i18n="storyTitle"></h2>
-    <p data-i18n="storyP1"></p>
-    <p data-i18n="storyP2"></p>
-    <p class="story-close" data-i18n="storyClose"></p>
-  </div>
-  <div class="story-pillars">
-    <div class="pillar">
-      <h3 data-i18n="pillar1Title"></h3>
-      <p data-i18n="pillar1Text"></p>
-    </div>
-    <div class="pillar">
-      <h3 data-i18n="pillar2Title"></h3>
-      <p data-i18n="pillar2Text"></p>
-    </div>
-    <div class="pillar">
-      <h3 data-i18n="pillar3Title"></h3>
-      <p data-i18n="pillar3Text"></p>
-    </div>
-  </div>
-</section>
-
 <section id="size-guide">
   <div class="section-head">
     <div>
@@ -960,20 +911,30 @@
   </div>
 </section>
 
-<section id="fit" class="fit-finder">
-  <div>
-    <span class="kicker" data-i18n="navFit"></span>
-    <h2 class="display" data-i18n="fitTitle"></h2>
-    <p data-i18n="fitText"></p>
-    <div class="hero-actions" style="margin-top:32px;">
-      <a href="#" class="btn-primary sans" data-i18n="fitQuiz"></a>
-    </div>
+<section id="story" class="story">
+  <div class="story-media">
+    <img src="images/logo.jpg" data-i18n-attr="alt:logoAltLong">
   </div>
-  <div class="fit-panel">
-    <div class="fit-row"><span data-i18n="fitQ1"></span><span data-i18n="fitA1"></span></div>
-    <div class="fit-row"><span data-i18n="fitQ2"></span><span data-i18n="fitA2"></span></div>
-    <div class="fit-row"><span data-i18n="fitQ3"></span><span data-i18n="fitA3"></span></div>
-    <a href="#size-guide" class="fit-row"><span data-i18n="fitQ4"></span><span data-i18n="fitA4"></span></a>
+  <div class="story-copy">
+    <span class="kicker" data-i18n="navStory"></span>
+    <h2 data-i18n="storyTitle"></h2>
+    <p data-i18n="storyP1"></p>
+    <p data-i18n="storyP2"></p>
+    <p class="story-close" data-i18n="storyClose"></p>
+  </div>
+  <div class="story-pillars">
+    <div class="pillar">
+      <h3 data-i18n="pillar1Title"></h3>
+      <p data-i18n="pillar1Text"></p>
+    </div>
+    <div class="pillar">
+      <h3 data-i18n="pillar2Title"></h3>
+      <p data-i18n="pillar2Text"></p>
+    </div>
+    <div class="pillar">
+      <h3 data-i18n="pillar3Title"></h3>
+      <p data-i18n="pillar3Text"></p>
+    </div>
   </div>
 </section>
 
@@ -986,11 +947,12 @@
     <div class="ad-rule" aria-hidden="true"></div>
     <div class="ad-copy">
       <h2 class="ad-name">Olympia Muse</h2>
-      <p class="ad-tagline" data-i18n-html="tagline"></p>
+      <!-- This card stays in English in both languages -->
+      <p class="ad-tagline">Premium activewear<br>with respect and purpose</p>
       <ul class="ad-points">
-        <li data-i18n="pillar1Title"></li>
-        <li data-i18n="pillar2Title"></li>
-        <li data-i18n="madeInGreece"></li>
+        <li>Premium quality</li>
+        <li>Limited edition</li>
+        <li>Designed and Made in Greece</li>
       </ul>
       <div class="find-links">
         <!-- TODO: replace with the real Instagram handle -->
@@ -1023,7 +985,7 @@
     </div>
     <div class="footer-col">
       <h4 data-i18n="fCompany"></h4>
-      <ul><li><a href="#story" data-i18n="navStory"></a></li><li><a href="#" data-i18n="fFabrics"></a></li><li><a href="#fit" data-i18n="navFit"></a></li><li><a href="#" data-i18n="fSustainability"></a></li></ul>
+      <ul><li><a href="#story" data-i18n="navStory"></a></li><li><a href="#" data-i18n="fFabrics"></a></li><li><a href="#" data-i18n="fSustainability"></a></li></ul>
     </div>
     <div class="footer-col">
       <h4 data-i18n="fSupport"></h4>
@@ -1129,14 +1091,13 @@ window.I18N = {
     navShop: 'Κατάστημα',
     navStory: 'Η ιστορία μας',
     navSize: 'Οδηγός μεγεθών',
-    navFit: 'Βρες την εφαρμογή σου',
     navContact: 'Επικοινωνία',
     findUs: 'Βρες μας',
     basket: 'Καλάθι',
 
     heroEyebrow: 'PREMIUM ΑΘΛΗΤΙΚΑ ΡΟΥΧΑ',
     heroTitle: 'Still<span class="indent">then</span>sudden.', // kept in English on purpose
-    heroText: 'Φτιαγμένα για την παύση πριν αλλάξει ο ρυθμός — το μισό δευτερόλεπτο ηρεμίας λίγο πριν κινηθείς. Το Olympia Muse είναι για γυναίκες που προπονούνται με τους δικούς τους όρους.',
+    heroText: 'Φτιαγμένα για την παύση πριν αλλάξει ο ρυθμός — το μισό δευτερόλεπτο ηρεμίας λίγο πριν κινηθείς. Η Olympia Muse είναι για γυναίκες που προπονούνται με τους δικούς τους όρους.',
     heroShop: 'Δες τη συλλογή',
     statLabel: 'ελαστικότητα & συμπίεση',
 
@@ -1166,7 +1127,7 @@ window.I18N = {
     logoAltLong: 'Λογότυπο Olympia Muse: γυναίκα με λαδί αθλητικά ρούχα μέσα σε κύκλο, με ένα κυματιστό M δίπλα της',
     logoAlt: 'Λογότυπο Olympia Muse',
     storyTitle: 'Εκεί που η φύση συναντά τον μύθο και η απλότητα γίνεται δύναμη.',
-    storyP1: 'Σύμφωνα με τη μυθολογία, οι εννέα Μούσες ζούσαν στην Πιερία, στους πρόποδες του Ολύμπου. Εκεί γεννήθηκε και το Olympia Muse.',
+    storyP1: 'Σύμφωνα με τη μυθολογία, οι εννέα Μούσες ζούσαν στην Πιερία, στους πρόποδες του Ολύμπου. Εκεί γεννήθηκε και η Olympia Muse.',
     storyP2: 'Σχεδιάζουμε για τις σύγχρονες μούσες — καθημερινές γυναίκες που κουβαλούν μέσα τους δύναμη, ομορφιά και δημιουργικότητα. Κάθε κομμάτι βασίζεται στην ποιότητα, την κομψότητα και την ελληνική έμπνευση.',
     storyClose: 'Ανακάλυψε τη μούσα μέσα σου.',
     pillar1Title: 'Premium ποιότητα',
@@ -1184,21 +1145,8 @@ window.I18N = {
     medium: 'Μεσαίο',
     large: 'Μεγάλο',
 
-    fitTitle: 'Σχεδιασμένα πάνω σε αληθινά σώματα που προπονούνται, όχι σε μία κούκλα βιτρίνας.',
-    fitText: 'Δοκιμάζουμε κάθε σχέδιο σε 14 σωματότυπους πριν κυκλοφορήσει. Πες μας πώς προπονείσαι και θα σου προτείνουμε μέγεθος και στυλ.',
-    fitQuiz: 'Ξεκίνα το τεστ εφαρμογής',
-    fitQ1: 'Για τι προπονείσαι κυρίως;',
-    fitA1: 'Τρέξιμο →',
-    fitQ2: 'Ύψος μέσης',
-    fitA2: 'Ψηλόμεσο →',
-    fitQ3: 'Επίπεδο συμπίεσης',
-    fitA3: 'Μεσαίο →',
-    fitQ4: 'Συνηθισμένο μέγεθος',
-    fitA4: 'Δες τον οδηγό μεγεθών →',
 
     contactKicker: 'Πού θα μας βρεις',
-    tagline: 'Premium αθλητικά ρούχα<br>με σεβασμό και σκοπό',
-    madeInGreece: 'Σχεδιασμένα και κατασκευασμένα στην Ελλάδα',
 
     footerTagline: 'Premium αθλητικά ρούχα με σεβασμό και σκοπό.',
     fLeggings: 'Κολάν',
@@ -1282,7 +1230,6 @@ window.I18N = {
     navShop: 'Shop',
     navStory: 'Our Story',
     navSize: 'Size Guide',
-    navFit: 'Fit Finder',
     navContact: 'Contact',
     findUs: 'Find us',
     basket: 'Basket',
@@ -1337,21 +1284,8 @@ window.I18N = {
     medium: 'Medium',
     large: 'Large',
 
-    fitTitle: 'Sized on real training bodies, not a single mannequin.',
-    fitText: "We fit every style across 14 body types before it ships. Tell us how you train and we'll point you to your size and your style.",
-    fitQuiz: 'Start fit quiz',
-    fitQ1: 'What do you train for most?',
-    fitA1: 'Running →',
-    fitQ2: 'Preferred rise',
-    fitA2: 'High-rise →',
-    fitQ3: 'Compression level',
-    fitA3: 'Medium →',
-    fitQ4: 'Usual size',
-    fitA4: 'See size guide →',
 
     contactKicker: 'Where to find us',
-    tagline: 'Premium activewear<br>with respect and purpose',
-    madeInGreece: 'Designed and Made in Greece',
 
     footerTagline: 'Premium activewear with respect and purpose.',
     fLeggings: 'Leggings',
@@ -1441,7 +1375,7 @@ window.I18N = {
   if (document.documentElement.classList.contains('motion')) {
     const targets = document.querySelectorAll(
       '.section-head, .product-card, .story-media, .story-copy, .pillar, ' +
-      '.table-wrap, .fit-finder > div, .fit-panel, .find-us .kicker, .ad, .footer-top'
+      '.table-wrap, .find-us .kicker, .ad, .footer-top'
     );
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {

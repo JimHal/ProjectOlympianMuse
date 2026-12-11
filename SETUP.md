@@ -42,10 +42,10 @@ user `resend`, password = your Resend API key) so sign-up and password emails al
 ### Greek texts for the account emails
 Dashboard → **Authentication → Emails → Templates**. Replace the default English texts:
 
-**Reset Password** — Subject: `Νέος κωδικός για το Olympia Muse`
+**Reset Password** — Subject: `Νέος κωδικός για την Olympia Muse`
 ```html
 <h2>Ορισμός νέου κωδικού</h2>
-<p>Γεια σου! Ζήτησες νέο κωδικό για τον λογαριασμό σου στο Olympia Muse.</p>
+<p>Γεια σου! Ζήτησες νέο κωδικό για τον λογαριασμό σου στην Olympia Muse.</p>
 <p><a href="{{ .ConfirmationURL }}">Πάτησε εδώ για να ορίσεις νέο κωδικό</a></p>
 <p>Ο σύνδεσμος ισχύει για 1 ώρα και μπορείς να τον ανοίξεις από υπολογιστή ή κινητό.
 Αν δεν το ζήτησες εσύ, αγνόησε αυτό το email — ο κωδικός σου δεν αλλάζει.</p>
@@ -53,9 +53,9 @@ Dashboard → **Authentication → Emails → Templates**. Replace the default E
 If you didn't ask for this, ignore this email.</p>
 ```
 
-**Confirm signup** — Subject: `Επιβεβαίωσε τον λογαριασμό σου στο Olympia Muse`
+**Confirm signup** — Subject: `Επιβεβαίωσε τον λογαριασμό σου στην Olympia Muse`
 ```html
-<h2>Καλώς ήρθες στο Olympia Muse!</h2>
+<h2>Καλώς ήρθες στην Olympia Muse!</h2>
 <p><a href="{{ .ConfirmationURL }}">Πάτησε εδώ για να επιβεβαιώσεις το email σου</a></p>
 <hr><p style="color:#888">Welcome! Click the link above to confirm your email.</p>
 ```
